@@ -40,6 +40,9 @@ class Window
 	**/
 	public var frameRate(get, set):Float;
 
+	/** [CNE 兼容] CNE 用 framePacerMode 控制帧调度（0=跟随 vsync），官方 lime 无此字段 **/
+	public var framePacerMode:Int = 0;
+
 	public var fullscreen(get, set):Bool;
 	public var height(get, set):Int;
 	public var hidden(get, null):Bool;
