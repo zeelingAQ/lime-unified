@@ -17,6 +17,15 @@ class AssetLibrary
 {
 	public var onChange = new Event<Void->Void>();
 
+	/**
+	 * [统一库兼容] CNE 的 AssetLibrary 扩展字段：库来源标记（BOTH / MODS / SOURCE）。
+	 * 只加在 haxe 层，不影响 ndll ABI，预编译的 lime ndll 可继续使用。
+	 */
+	public var tag:Dynamic = null;
+
+	/** [统一库兼容] CNE 用它判断「压缩库」（zip 打包资源库）**/
+	public var isCompressed:Bool = false;
+
 	@:noCompletion private var assetsLoaded:Int;
 	@:noCompletion private var assetsTotal:Int;
 	@:noCompletion private var bytesLoaded:Int;
